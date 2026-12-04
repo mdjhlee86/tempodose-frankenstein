@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TempoDose Lab — Synthetic Demo Duplicate-Ingredient Checker</title>
+<meta name="description" content="TempoDose Lab is a Kiroween 2026 hackathon demo: an in-browser synthetic-catalog checker for duplicate ingredients, contraindicated pairs, and dosing spacing. Synthetic demo data only — not medical advice.">
+<link rel="stylesheet" href="./src/styles.css">
+</head>
+<body>
+<div id="disclaimer-banner" role="note">⚠ TempoDose Lab uses a synthetic demo catalog. This is not medical advice and contains no real patient data.</div>
+
+<header id="nav">
+  <h1>TempoDose Lab</h1>
+  <p class="tagline">Frankenstein build: in-browser SQLite (sql.js) + QR input + a DUR-style rule engine — running entirely on synthetic demo data.</p>
+  <div class="nav-actions">
+    <button type="button" id="load-demo" class="btn btn-primary">Load demo scenario</button>
+    <button type="button" id="clear-selection" class="btn">Clear selection</button>
+    <button type="button" id="export-checklist" class="btn">Export checklist (print / PDF)</button>
+  </div>
+  <p id="catalog-stats" class="muted"></p>
+</header>
+
+<main>
+  <section id="catalog-panel" aria-label="Synthetic catalog">
+    <h2>1 · Pick synthetic products</h2>
+    <input type="search" id="catalog-search" placeholder="Filter by name, ingredient, or code (TD-…)" aria-label="Filter catalog">
+    <div id="catalog-list"><p class="muted">Loading synthetic catalog…</p></div>
+  </section>
+
+  <section id="scanner-panel" aria-label="QR scanner">
+    <h2>2 · Or scan a demo QR code</h2>
+    <div class="nav-actions">
+      <button type="button" id="start-scan" class="btn btn-primary">Scan QR</button>
+      <button type="button" id="stop-scan" class="btn" hidden>Stop scan</button>
+    </div>
+    <div id="scanner-view" hidden>
+      <video id="scan-video" playsinline muted></video>
+      <canvas id="scan-canvas" hidden></canvas>
+    </div>
+    <p id="scan-status" class="muted" role="status">Camera is optional — manual entry always works.</p>
+    <div class="manual-entry">
+      <label for="manual-code">Manual demo code</label>
+      <input type="text" id="manual-code" placeholder="TD-002" autocomplete="off">
+      <button type="button" id="manual-add" class="btn">Add by code</button>
+    </div>
+  </section>
+
+  <section id="selection-panel" aria-label="Current selection">
+    <h2>Selected (synthetic demo)</h2>
+    <div id="selection-list"></div>
+  </section>
+
+  <section aria-label="Results">
+    <h2>3 · Findings (synthetic demo)</h2>
+    <div id="results-panel"><p class="muted">Select at least two products to check for interactions (synthetic demo).</p></div>
+  </section>
+
+  <section aria-label="Suggested timeline">
+    <h2>Suggested timeline (synthetic demo)</h2>
+    <div id="timeline-panel"></div>
+  </section>
+
+  <section aria-label="Demo QR codes">
+    <h2>Demo QR codes — point the scanner at these</h2>
+    <p class="muted">Each code encodes one synthetic product ID. Print this page or open it on a second screen to try the scanner.</p>
+    <div id="demo-qr-grid" class="qr-grid"></div>
+  </section>
+
+  <section id="checklist-panel" aria-label="Clinician checklist"></section>
+</main>
+
+<footer>
+  <p>Synthetic demo data only — not medical advice. TempoDose Lab is a Kiroween 2026 hackathon demonstration. No real patient data is collected; selections never leave this browser.</p>
+  <p class="muted">Built with sql.js (SQLite/WASM), BarcodeDetector + jsQR, and a service worker for offline use.</p>
+</footer>
+
+<script src="./vendor/sql-wasm.js"></script>
+<script src="./vendor/jsQR.js"></script>
+<script src="./vendor/qrcode.js"></script>
+<script type="module" src="./src/app.js"></script>
+<script>
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("./sw.js").catch((e) => console.warn("Service worker registration failed", e));
+  }
+</script>
+</body>
+</html>

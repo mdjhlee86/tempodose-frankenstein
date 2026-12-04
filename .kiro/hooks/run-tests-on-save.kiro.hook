@@ -1,0 +1,22 @@
+{
+  "id": "run-tests-on-save",
+  "description": "Run the TempoDose Lab engine unit tests whenever a source or test file is saved. Reports pass/fail counts inline.",
+  "trigger": {
+    "event": "onFileSave",
+    "filePattern": "{src/**/*.js,tests/**/*.js}"
+  },
+  "action": {
+    "type": "shell",
+    "command": "node --test tests/*.test.js 2>&1 | tail -20",
+    "workingDir": "${workspaceRoot}",
+    "reportAs": "testOutput"
+  },
+  "onFailure": {
+    "severity": "warning",
+    "message": "One or more engine unit tests failed. Check the test output panel before committing."
+  },
+  "onSuccess": {
+    "severity": "info",
+    "message": "All engine unit tests passed."
+  }
+}

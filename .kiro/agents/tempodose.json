@@ -1,0 +1,23 @@
+{
+  "name": "tempodose",
+  "description": "TempoDose Lab development agent. Assists with synthetic-catalog seed authoring, rule engine implementation, unit tests, and GitHub Pages deployment. Always consults .kiro/steering/ before modifying product, tech, or safety-sensitive files. Never adds real drug names or patient-data features.",
+  "tools": [
+    "fs_read",
+    "fs_write",
+    "execute_bash"
+  ],
+  "hooks": [
+    {
+      "event": "postToolUse",
+      "tool": "fs_write",
+      "description": "After any file write, run the engine unit tests to catch regressions immediately.",
+      "command": "node --test tests/*.test.js 2>/dev/null || true"
+    },
+    {
+      "event": "preToolUse",
+      "tool": "execute_bash",
+      "description": "Before any git-related command, verify that LICENSE and .kiro/ exist in the working directory to confirm the agent is operating inside the correct project root.",
+      "command": "case \"$KIRO_BASH_COMMAND\" in *git*) test -f LICENSE && test -d .kiro || { echo 'ERROR: LICENSE or .kiro missing — refusing git command outside project root'; exit 1; } ;; esac"
+    }
+  ]
+}
