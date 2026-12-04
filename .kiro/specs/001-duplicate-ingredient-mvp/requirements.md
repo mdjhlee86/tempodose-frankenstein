@@ -46,7 +46,7 @@ This spec covers the minimum viable feature set: synthetic-catalog product selec
 **WHILE** the camera stream is active, **THEN** the system SHALL show a live viewfinder overlay and a "Stop scan" button that closes the stream and releases the camera.
 
 #### Acceptance Criteria
-- AC-002-1: Scanning a QR code encoding a valid catalog product ID (e.g., `TDEMO-0042`) adds that product to the selection.
+- AC-002-1: Scanning a QR code encoding a valid catalog product ID (e.g., `TD-002`) adds that product to the selection.
 - AC-002-2: When `BarcodeDetector` is unavailable (mocked out), jsQR processes the same frame and returns the same result.
 - AC-002-3: Revoking camera permission mid-session shows the fallback UI within one frame cycle.
 - AC-002-4: Stopping the scan releases the `MediaStream` track (verified via `track.readyState === 'ended'`).
